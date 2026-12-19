@@ -6,7 +6,9 @@ export default function Skills() {
         "MySQL",
         "Cisco Packet Tracer",
         "Комп'ютерні мережі",
-        "Інформаційна безпека"
+        "Інформаційна безпека",
+        "JavaScript",
+        "React"
     ];
 
     return (

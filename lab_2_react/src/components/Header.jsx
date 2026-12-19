@@ -1,6 +1,6 @@
 export default function Header({ theme, toggleTheme }) {
   return (
-    <header className="bg-[#090f0c] p-10 border-b border-[#273831]">
+    <header className="bg-[#090f0c] p-10 border-b border-[#273831] text-center">
 
       <h1 className="text-4xl font-bold text-white mb-3">
         Проців <span className="text-[#65ffa3]">Назарій</span>
