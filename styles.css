@@ -1,0 +1,407 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #050807;
+    color: #d1d5db;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    background-color: #090f0c;
+    border: 1px solid #273831;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+#header {
+    background-color: #090f0c;
+    padding: 40px;
+    border-bottom: 1px solid #273831;
+}
+
+h1 {
+    font-size: 42px;
+    color: white;
+    margin-bottom: 10px;
+}
+
+h1 span {
+    color: #65ffa3;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 30px;
+    counter-reset: section;
+}
+
+.card {
+    background-color: #101814;
+    color: #d1d5db;
+    padding: 25px;
+    border: 1px solid #273831;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    border-color: #65ffa3;
+    transform: translateY(-4px);
+    box-shadow: 0 0 15px rgba(101, 255, 163, 0.12);
+}
+
+h2 {
+    color: white;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+h2::before {
+    counter-increment: section;
+    content: counter(section, decimal-leading-zero) " / ";
+    color: #65ffa3;
+    font-size: 15px;
+    font-family: monospace;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+li::marker {
+    color: #65ffa3;
+}
+
+.languages {
+    grid-column: 1 / -1;
+}
+
+.languages ul,
+.skills ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+}
+
+.languages li,
+.skills li {
+    background-color: #102b1c;
+    color: #a3f8c5;
+    border: 1px solid #28553b;
+    border-radius: 7px;
+    padding: 6px 14px;
+    font-size: 14px;
+    margin: 0;
+}
+
+footer {
+    background-color: #090f0c;
+    color: #a8b5ae;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    border-top: 1px solid #273831;
+    font-size: 14px;
+}
+
+a[href] {
+    color: #65ffa3;
+    text-decoration: none;
+}
+
+a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+a:focus {
+    outline: 2px solid #65ffa3;
+}
+
+@media (max-width: 700px) {
+    .content {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .container {
+        margin: 10px;
+    }
+
+    #header {
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .card {
+    background-color: #101814;
+    color: #d1d5db;
+    padding: 25px;
+    border: 1px solid #273831;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+    footer {
+    flex-wrap: wrap;
+}
+
+.system-container {
+    width: 100%;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #273831;
+}
+
+.system-container h3 {
+    color: #65ffa3;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+#system-info p {
+    color: #d1d5db;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.reviews {
+    grid-column: 1 / -1;
+}
+
+.review {
+    padding: 15px 0;
+    border-bottom: 1px solid #273831;
+}
+}
+
+.review:last-child {
+    border-bottom: none;
+}
+
+.review h3 {
+    color: white;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.review-email {
+    color: #65ffa3;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.review p {
+    overflow-wrap: anywhere;
+}
+
+.content > .reviews {
+    grid-column: 1 / -1;
+    width: 100%;
+}
+
+#reviews .review {
+    padding: 15px 0;
+    border-bottom: 1px solid #273831;
+}
+
+#reviews .review:last-child {
+    border-bottom: none;
+}
+
+/* Форма зворотного зв'язку */
+
+#contactModal {
+    width: 90%;
+    max-width: 450px;
+    margin: auto;
+    padding: 30px;
+    background-color: #101814;
+    color: white;
+    border: 1px solid #273831;
+    border-radius: 15px;
+}
+
+#contactModal::backdrop {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+#contactModal h2 {
+    color: #65ffa3;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+#contactModal h2::before {
+    content: none;
+}
+
+#contactModal form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#contactModal input,
+#contactModal textarea {
+    width: 100%;
+    padding: 12px;
+    background-color: #090f0c;
+    color: white;
+    border: 1px solid #273831;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+#contactModal input:focus,
+#contactModal textarea:focus {
+    outline: 1px solid #65ffa3;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.form-buttons button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    background-color: #65ffa3;
+    color: #090f0c;
+}
+
+#closeModal {
+    background-color: #273831;
+    color: white;
+}
+
+.form-buttons button:hover {
+    opacity: 0.8;
+}
+
+/* Кнопка перемикання теми */
+
+#theme-toggle {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #65ffa3;
+    color: #090f0c;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#theme-toggle:hover {
+    opacity: 0.8;
+}
+
+/* Денна тема */
+
+body.light-theme {
+    background-color: #e8f0eb;
+    color: #222222;
+}
+
+.light-theme .container {
+    background-color: white;
+    border-color: #cbd5cf;
+}
+
+.light-theme #header {
+    background-color: #e0f2e9;
+    border-color: #cbd5cf;
+}
+
+.light-theme h1,
+.light-theme h2,
+.light-theme h3,
+.light-theme .review h3 {
+    color: #162b20;
+}
+
+.light-theme h1 span,
+.light-theme h2::before,
+.light-theme .review-email,
+.light-theme a {
+    color: #08783f;
+}
+
+.light-theme .subtitle {
+    color: #374151;
+}
+
+.light-theme .card {
+    background-color: #f5faf7;
+    color: #222222;
+    border-color: #cbd5cf;
+}
+
+.light-theme .skills li,
+.light-theme .languages li {
+    background-color: #d9f5e4;
+    color: #075f32;
+    border-color: #a7d9bb;
+}
+
+.light-theme footer {
+    background-color: #e0f2e9;
+    color: #222222;
+    border-color: #cbd5cf;
+}
+
+.light-theme #system-info p {
+    color: #222222;
+}
+
+.light-theme #reviews .review {
+    border-color: #cbd5cf;
+}
+
+.light-theme #theme-toggle {
+    background-color: #08783f;
+    color: white;
+}
+
+/* Денна тема форми */
+
+.light-theme #contactModal {
+    background-color: white;
+    color: #222222;
+    border-color: #cbd5cf;
+}
+
+.light-theme #contactModal h2 {
+    color: #08783f;
+}
+
+.light-theme #contactModal input,
+.light-theme #contactModal textarea {
+    background-color: #f5faf7;
+    color: #222222;
+    border-color: #a7d9bb;
+}

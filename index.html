@@ -4,63 +4,129 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Резюме — Проців Назарій</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        .subtitle {
+            color: #cbd5e1;
+            font-size: 18px;
+        }
+    </style>
 </head>
 <body>
 
-    <header>
-        <h1>Проців Назарій</h1>
-        <p>Студент спеціальності «Кібербезпека»</p>
-    </header>
+    <div class="container">
 
-    <main>
-        <section>
-            <h2>Про себе</h2>
-            <p>Навчаюся у Львівській політехніці.
-            Цікавлюся кібербезпекою, комп'ютерними мережами
-            та вебпрограмуванням.</p>
-        </section>
+        <header id="header">
+            <h1>Проців <span>Назарій</span></h1>
+            <p class="subtitle">
+                Студент спеціальності «Кібербезпека»
+            </p>
 
-        <section>
-            <h2>Освіта</h2>
-            <p>Національний університет «Львівська політехніка»</p>
-            <p>Спеціальність: Кібербезпека</p>
-            <p>Група: КБ-22з</p>
-        </section>
+            <button id="theme-toggle">
+            Змінити тему
+           </button>
+        </header>
 
-        <section>
-            <h2>Навички</h2>
-            <ul>
-                <li>Основи HTML та PHP</li>
-                <li>Робота з базами даних MySQL</li>
-                <li>Налаштування комп'ютерних мереж</li>
-                <li>Робота з Cisco Packet Tracer</li>
-                <li>Основи інформаційної безпеки</li>
-            </ul>
-        </section>
+        <main class="content">
 
-        <section>
-            <h2>Досвід роботи</h2>
-            <p>Під час навчання виконував практичні завдання:</p>
-            <ul>
-                <li>Створення та налаштування баз даних.</li>
-                <li>Розробка вебсторінок за допомогою HTML та PHP.</li>
-                <li>Моделювання локальних мереж у Cisco Packet Tracer.</li>
-            </ul>
-        </section>
+            <section class="card">
+                <h2>Про себе</h2>
+                <p>
+                    Навчаюся у Львівській політехніці.
+                    Цікавлюся кібербезпекою, комп'ютерними
+                    мережами та вебпрограмуванням.
+                </p>
+            </section>
 
-        <section>
-            <h2>Мови</h2>
-            <ul>
-                <li>Українська</li>
-                <li>Англійська</li>
-            </ul>
-        </section>
-    </main>
+            <section class="card">
+                <h2>Освіта</h2>
+                <p>Національний університет «Львівська політехніка»</p>
+                <p>Спеціальність: Кібербезпека</p>
+                <p>Група: КБ-22з</p>
+            </section>
 
-    <footer>
-        <p>2026 — Проців Назарій</p>
-        <a href="https://lpnu.ua/">Сайт університету</a>
-    </footer>
+            <section class="card skills">
+                <h2>Навички</h2>
+                <ul>
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>PHP</li>
+                    <li>MySQL</li>
+                    <li>Cisco Packet Tracer</li>
+                    <li>Комп'ютерні мережі</li>
+                    <li>Інформаційна безпека</li>
+                </ul>
+            </section>
 
+            <section class="card">
+                <h2>Досвід роботи</h2>
+                <ul>
+                    <li>Створення та налаштування баз даних.</li>
+                    <li>Розробка вебсторінок за допомогою HTML та PHP.</li>
+                    <li>Моделювання локальних мереж у Cisco Packet Tracer.</li>
+                </ul>
+            </section>
+
+            <section class="card languages">
+                <h2>Мови</h2>
+                <ul>
+                    <li>Українська</li>
+                    <li>Англійська</li>
+                </ul>
+            </section>
+
+    <section class="card reviews">
+    <h2>Відгуки роботодавців</h2>
+    <div id="reviews"></div>
+    </section>
+
+        </main>
+        <footer>
+    <p style="font-weight: bold;">
+        2026 — Проців Назарій
+    </p>
+
+    <a href="https://lpnu.ua/" target="_blank" rel="noopener">
+        Сайт університету
+    </a>
+
+    <div class="system-container">
+        <h3>Інформація про систему</h3>
+        <div id="system-info"></div>
+    </div>
+</footer>
+
+    </div>
+    <dialog id="contactModal">
+    <h2>Зворотний зв’язок</h2>
+
+    <form action="https://formspree.io/f/mkjbzeep"
+          method="POST">
+
+        <label for="name">Ім’я</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Електронна пошта</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="phone">Номер телефону</label>
+        <input type="tel" id="phone" name="phone" required>
+
+        <label for="message">Повідомлення</label>
+        <textarea id="message" name="message"
+                  rows="4" required></textarea>
+
+        <div class="form-buttons">
+            <button type="submit">Надіслати</button>
+            <button type="button" id="closeModal">
+                Закрити
+            </button>
+        </div>
+
+    </form>
+</dialog>
+    <script src="script.js"></script>
 </body>
 </html>
